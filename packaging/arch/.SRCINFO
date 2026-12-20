@@ -1,6 +1,6 @@
-pkgbase = silkrouter-git
+pkgbase = silkrouter
 	pkgdesc = Route any command through fast, scanned and ranked proxies (px / s-proxy / silkrouter): SQLite proxy database, full scans, usage log, shell integration and TUI
-	pkgver = 4.0.0.r0.g0000000
+	pkgver = 4.0.0
 	pkgrel = 1
 	url = https://github.com/Szmelc-INC/SilkRouter
 	arch = x86_64
@@ -14,12 +14,12 @@ pkgbase = silkrouter-git
 	optdepends = zsh: shell integration with p10k segment (px shell install)
 	optdepends = zsh-theme-powerlevel10k: the silkrouter prompt segment
 	optdepends = bash-completion: bash completion
-	provides = silkrouter
 	provides = px
 	provides = s-proxy
-	conflicts = silkrouter
+	conflicts = silkrouter-git
+	replaces = silkrouter-git
 	options = !lto
 	source = silkrouter::git+https://github.com/Szmelc-INC/SilkRouter.git#branch=main
 	sha256sums = SKIP
 
-pkgname = silkrouter-git
+pkgname = silkrouter

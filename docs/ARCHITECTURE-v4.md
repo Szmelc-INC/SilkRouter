@@ -521,7 +521,7 @@ See `docs/TUI.md` for views, keys and palette commands.
   `PREFIX` / `DESTDIR` and installs binary, `px` / `s-proxy` links,
   completions for all three names, `share/silkrouter/shell/init.*`,
   `share/silkrouter/config.toml.example` and docs.
-- `packaging/arch/PKGBUILD` (+ `.SRCINFO`): `silkrouter-git`, CGO off, PIE
+- `packaging/arch/PKGBUILD` (+ `.SRCINFO`): `silkrouter`, CGO off, PIE
   on x86_64 / aarch64, hermetic generation of completions / snippets /
   example config, `check()` runs the tests.
 - `flake.nix` + `packaging/nix/package.nix` (buildGoModule, Go >= 1.26,

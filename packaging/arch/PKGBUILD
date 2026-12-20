@@ -3,10 +3,10 @@
 # VCS package built from the main branch of the repository.
 # Local build from this checkout: `make pkg-arch` (runs makepkg here).
 
-pkgname=silkrouter-git
+pkgname=silkrouter
 _pkgname=silkrouter
 _branch=main
-pkgver=4.0.0.r0.g0000000
+pkgver=4.0.0
 pkgrel=1
 pkgdesc='Route any command through fast, scanned and ranked proxies (px / s-proxy / silkrouter): SQLite proxy database, full scans, usage log, shell integration and TUI'
 arch=('x86_64' 'aarch64' 'armv7h' 'i686')
@@ -20,20 +20,18 @@ optdepends=(
   'zsh-theme-powerlevel10k: the silkrouter prompt segment'
   'bash-completion: bash completion'
 )
-provides=('silkrouter' 'px' 's-proxy')
-conflicts=('silkrouter')
+provides=('px' 's-proxy')
+conflicts=('silkrouter-git')
+replaces=('silkrouter-git')
 options=('!lto')
 source=("${_pkgname}::git+${url}.git#branch=${_branch}")
 sha256sums=('SKIP')
 
 pkgver() {
   cd "${_pkgname}"
-  local tag
-  if tag=$(git describe --long --tags --abbrev=7 2>/dev/null); then
-    printf '%s' "${tag#v}" | sed 's/\([^-]*-g\)/r\1/;s/-/./g'
-  else
-    printf '4.0.0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
-  fi
+  # The version is the last v* tag, plus .r<commits>.<hash> when there are commits after it.
+  git describe --long --tags --abbrev=7 --match 'v[0-9]*' |
+    sed -E 's/^v//; s/-([0-9]+)-g([0-9a-f]+)$/.r\1.\2/; s/\.r0\.[0-9a-f]+$//; s/-//g'
 }
 
 prepare() {

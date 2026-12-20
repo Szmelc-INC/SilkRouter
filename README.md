@@ -63,7 +63,7 @@ The binary has **zero runtime dependencies** (SQLite is built-in). Run `make rel
 cd packaging/arch && makepkg -si      # or: make pkg-arch
 ```
 
-The [`packaging/arch/PKGBUILD`](packaging/arch/PKGBUILD) script builds `silkrouter-git` with completions, shell scripts, and docs. Optional dependencies: `proxychains-ng` (for `--chain`) and `zsh-theme-powerlevel10k`.
+The [`packaging/arch/PKGBUILD`](packaging/arch/PKGBUILD) script builds `silkrouter` with completions, shell scripts, and docs. Optional dependencies: `proxychains-ng` (for `--chain`) and `zsh-theme-powerlevel10k`.
 
 ### Nix
 
