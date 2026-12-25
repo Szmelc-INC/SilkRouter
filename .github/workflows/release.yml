@@ -1,0 +1,21 @@
+name: release
+
+# Builds the programs Szmelc Core lists for this repo and attaches them to the
+# release of the tag, see Szmelc-INC/.github/.github/workflows/go-release.yml.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to release
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    uses: Szmelc-INC/.github/.github/workflows/go-release.yml@main
+    with:
+      tag: ${{ inputs.tag }}
