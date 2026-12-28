@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=SilkRouter
+GenericName=Proxy router
+Comment=Route any command through fast, scanned and ranked proxies
+Exec=silkrouter tui
+Icon=silkrouter
+Terminal=true
+Categories=Network;X-Szmelc;
+Keywords=szmelc;proxy;px;relay;network;
+StartupNotify=false

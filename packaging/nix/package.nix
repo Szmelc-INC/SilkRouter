@@ -59,6 +59,12 @@ in
     "$bin" -q config init --force
     cp "$SILKROUTER_HOME/config.toml" "$out/share/silkrouter/config.toml.example"
 
+    install -Dm644 packaging/desktop/szmelc-silkrouter.desktop -t "$out/share/applications"
+    install -Dm644 packaging/desktop/silkrouter.svg -t "$out/share/icons/hicolor/scalable/apps"
+    for n in 256 128 64 32; do
+      install -Dm644 "packaging/desktop/silkrouter-$n.png" "$out/share/icons/hicolor/$n"x"$n/apps/silkrouter.png"
+    done
+
     install -Dm644 README.md docs/ARCHITECTURE-v4.md -t "$out/share/doc/silkrouter"
     if [ -f docs/TUI.md ]; then install -Dm644 docs/TUI.md -t "$out/share/doc/silkrouter"; fi
   '';

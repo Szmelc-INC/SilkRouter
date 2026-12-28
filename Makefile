@@ -20,6 +20,14 @@ SHAREDIR     ?= $(DATADIR)/$(BINARY)
 ZSH_COMPDIR  ?= $(DATADIR)/zsh/site-functions
 BASH_COMPDIR ?= $(DATADIR)/bash-completion/completions
 FISH_COMPDIR ?= $(DATADIR)/fish/vendor_completions.d
+APPDIR       ?= $(DATADIR)/applications
+ICONDIR      ?= $(DATADIR)/icons/hicolor
+
+# Menu launcher. The file name matches the one Szmelc Core writes per user.
+LAUNCHER     := szmelc-$(BINARY).desktop
+ICON_SIZES   := 256 128 64 32
+# DESKTOP=1 makes `make install` also put a shortcut on the desktop.
+DESKTOP      ?=
 
 # Generated files (gitignored).
 COMPDIR     := completions
@@ -164,9 +172,22 @@ install: build completions shell-snippets config-example
 	install -m 0644 $(GENDIR)/config.toml.example $(DESTDIR)$(SHAREDIR)/config.toml.example
 	install -m 0644 README.md docs/ARCHITECTURE-v4.md $(DESTDIR)$(DOCDIR)/
 	@[ ! -f docs/TUI.md ] || install -m 0644 docs/TUI.md $(DESTDIR)$(DOCDIR)/
+	install -d $(DESTDIR)$(APPDIR) $(DESTDIR)$(ICONDIR)/scalable/apps
+	install -m 0644 packaging/desktop/$(LAUNCHER) $(DESTDIR)$(APPDIR)/$(LAUNCHER)
+	install -m 0644 packaging/desktop/$(BINARY).svg $(DESTDIR)$(ICONDIR)/scalable/apps/$(BINARY).svg
+	for s in $(ICON_SIZES); do install -d $(DESTDIR)$(ICONDIR)/$${s}x$$s/apps && \
+		install -m 0644 packaging/desktop/$(BINARY)-$$s.png $(DESTDIR)$(ICONDIR)/$${s}x$$s/apps/$(BINARY).png || exit 1; done
+	@if [ "$(DESKTOP)" = 1 ] && [ -z "$(DESTDIR)" ]; then $(MAKE) --no-print-directory desktop-shortcut; fi
 	@printf "$(C_GREEN)installed$(C_RESET) $(BINARY), $(ALIASES) into $(DESTDIR)$(BINDIR); completions, shell snippets and docs under $(DESTDIR)$(DATADIR)\n"
 	@case ":$$PATH:" in *":$(BINDIR):"*) ;; *) [ -n "$(DESTDIR)" ] || printf "$(C_YEL)note:$(C_RESET) $(BINDIR) is not on your PATH\n";; esac
 	@[ -n "$(DESTDIR)" ] || printf "next: $(C_CYAN)$(BINARY) shell install$(C_RESET) (shell integration), then $(C_CYAN)px scan full$(C_RESET)\n"
+
+## desktop-shortcut: put a SilkRouter shortcut on your desktop (opt-in; also: make install DESKTOP=1)
+.PHONY: desktop-shortcut
+desktop-shortcut:
+	@dir=$$(xdg-user-dir DESKTOP 2>/dev/null); dir=$${dir:-$$HOME/Desktop}; \
+	install -d "$$dir" && install -m 0755 packaging/desktop/$(LAUNCHER) "$$dir/$(LAUNCHER)" && \
+	printf "$(C_GREEN)shortcut$(C_RESET) %s\n" "$$dir/$(LAUNCHER)"
 
 ## uninstall: remove everything install put under PREFIX
 .PHONY: uninstall
@@ -174,6 +195,8 @@ uninstall:
 	rm -f $(DESTDIR)$(BINDIR)/$(BINARY) $(DESTDIR)$(ZSH_COMPDIR)/_$(BINARY)
 	rm -f $(DESTDIR)$(BASH_COMPDIR)/$(BINARY) $(DESTDIR)$(FISH_COMPDIR)/$(BINARY).fish
 	for a in $(ALIASES); do rm -f $(DESTDIR)$(BINDIR)/$$a $(DESTDIR)$(BASH_COMPDIR)/$$a $(DESTDIR)$(FISH_COMPDIR)/$$a.fish; done
+	rm -f $(DESTDIR)$(APPDIR)/$(LAUNCHER) $(DESTDIR)$(ICONDIR)/scalable/apps/$(BINARY).svg
+	for s in $(ICON_SIZES); do rm -f $(DESTDIR)$(ICONDIR)/$${s}x$$s/apps/$(BINARY).png; done
 	rm -rf $(DESTDIR)$(SHAREDIR) $(DESTDIR)$(DOCDIR)
 
 ## shell-install: add the shell integration to your rc files (silkrouter shell install)

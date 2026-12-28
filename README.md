@@ -52,10 +52,15 @@ To install to custom paths:
 ```sh
 make install PREFIX=/opt/silkrouter            # install to custom prefix
 make install PREFIX=/usr DESTDIR="$pkgdir"     # staged packaging build
+make install DESKTOP=1                         # also put a shortcut on the desktop
 make uninstall                                 # remove installed files
 ```
 
 The binary has **zero runtime dependencies** (SQLite is built-in). Run `make release` to cross-compile for all supported platforms into `dist/` with `SHA256SUMS`.
+
+### Menu launcher
+
+`make install` and the Arch and Nix packages add an icon and a menu entry (`szmelc-silkrouter.desktop`) that opens the TUI in a terminal. A desktop shortcut is opt-in: `make desktop-shortcut`, or copy the installed `szmelc-silkrouter.desktop` to your desktop.
 
 ### Arch Linux
 
