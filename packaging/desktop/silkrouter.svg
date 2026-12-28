@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>SilkRouter</title>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="#0b0b0b" stroke="#262626" stroke-width="4"/>
+  <g fill="none" stroke-linecap="round" stroke-width="14">
+    <path d="M56 128 C104 128 104 64 192 64" stroke="#c0c0c0"/>
+    <path d="M56 128 C104 128 104 192 192 192" stroke="#c0c0c0"/>
+    <path d="M56 128 H192" stroke="#1f8a8a"/>
+  </g>
+  <circle cx="192" cy="64" r="17" fill="#c0c0c0"/>
+  <circle cx="192" cy="192" r="17" fill="#c0c0c0"/>
+  <circle cx="192" cy="128" r="21" fill="#7fffd4"/>
+  <circle cx="56" cy="128" r="25" fill="#105c5c" stroke="#1f8a8a" stroke-width="8"/>
+</svg>

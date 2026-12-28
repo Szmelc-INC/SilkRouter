@@ -99,6 +99,12 @@ package() {
   done
   install -Dm644 "${gen}/config.toml.example" "${pkgdir}/usr/share/${_pkgname}/config.toml.example"
 
+  install -Dm644 packaging/desktop/szmelc-silkrouter.desktop -t "${pkgdir}/usr/share/applications"
+  install -Dm644 packaging/desktop/silkrouter.svg -t "${pkgdir}/usr/share/icons/hicolor/scalable/apps"
+  for n in 256 128 64 32; do
+    install -Dm644 "packaging/desktop/silkrouter-${n}.png" "${pkgdir}/usr/share/icons/hicolor/${n}x${n}/apps/silkrouter.png"
+  done
+
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${_pkgname}/LICENSE"
   install -Dm644 README.md "${pkgdir}/usr/share/doc/${_pkgname}/README.md"
   install -Dm644 docs/ARCHITECTURE-v4.md "${pkgdir}/usr/share/doc/${_pkgname}/ARCHITECTURE-v4.md"
